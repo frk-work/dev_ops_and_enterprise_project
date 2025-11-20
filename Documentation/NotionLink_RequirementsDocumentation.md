@@ -1,0 +1,1 @@
+Link documento SRC: https://www.notion.so/Requirements-Document-2aec01bfb720804480bffb64c4673bd1?source=copy_link

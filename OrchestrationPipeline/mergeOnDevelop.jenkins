@@ -1,0 +1,63 @@
+sshagent(credentials: [env.GIT_CREDENTIALS_ID]) {
+    sh 'git fetch origin develop'
+    def developBranch = 'develop'
+    def featureBranch = env.BRANCH_NAME ?: 'feature-branch'
+
+    try {
+        sh "git checkout  ${featureBranch}"
+        // Salva l'hash dell'ultimo commit (prima del merge)
+        def beforeMerge = sh(script: "git rev-parse HEAD", returnStdout: true).trim()
+        // Prova il merge
+        sh "git merge origin/${developBranch} --no-ff -m 'Merge develop into ${featureBranch} [bot]' || true"
+        // Salva l'hash dopo il merge
+        def afterMerge = sh(script: "git rev-parse HEAD", returnStdout: true).trim()
+        // Se l'hash non è cambiato, il merge non ha creato un commit: fai un commit vuoto
+        if (beforeMerge == afterMerge) {
+            sh "git commit --allow-empty -m 'Empty merge commit by bot: develop already up to date with ${featureBranch}'"
+        }
+        sh "git pull origin ${featureBranch} --no-rebase"
+        echo "Merge LOCALE di develop su ${featureBranch} riuscito. Ora è possibile testare come se fossi su develop+feature."
+    } catch (Exception e) {
+        echo "Conflitto durante il merge di develop su ${featureBranch}: ${e.message}"
+        // Recupera la mail dell'autore dell'ultimo commit
+        def authorEmail = sh(
+            script: "git log -1 --pretty=format:'%ae'",
+            returnStdout: true
+        ).trim()
+        emailext (
+            to: authorEmail,
+            subject: "Conflitto di merge su ${featureBranch}",
+            body: """Ciao,
+
+si è verificato un conflitto di merge tra develop e ${featureBranch} durante la pipeline Jenkins.
+
+**Come risolvere:**
+1. Clona o aggiorna il repository in locale:
+   git fetch origin
+   git checkout ${featureBranch}
+
+2. Esegui il merge di develop:
+   git merge origin/develop
+
+3. Risolvi i conflitti nei file indicati da git.
+
+4. Aggiungi e committa i file risolti:
+   git add <file_conflitto>
+   git commit
+
+5. Fai il push della feature branch risolta:
+   git push origin ${featureBranch}
+
+6. Rilancia la pipeline Jenkins.
+
+Log errore Jenkins:
+${e.message}
+
+Grazie,
+Pipeline Gruppo3
+"""
+        )
+        error "Merge bloccato per conflitti. Risolvere manualmente prima di continuare."
+    }
+}
+

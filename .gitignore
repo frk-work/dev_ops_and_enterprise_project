@@ -1,0 +1,25 @@
+# Root gitignore for the repository
+
+# Environment / secrets
+.env
+.env.*
+*.env
+*.key
+private.key
+*.p12
+*.pfx
+
+# Kubernetes secret manifests (do not commit raw secrets)
+Ingress/ingress_production.yaml
+Ingress/ingress_pre-release.yaml
+**/k8s/**/*dbs*.yaml
+
+# Local build / dependencies
+node_modules/
+dist/
+
+# Editor / OS files
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db

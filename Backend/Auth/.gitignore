@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+*.log
+
+# Virtual environments
+venv/
+env/
+
+# IDEs & Editors
+.vscode/
+.idea/
+
+# Pytest
+.pytest_cache/
+
+# Docker
+*.tar
+*.bak
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.swp
+
+# Local env and secrets
+.env
+.env.*
+**/k8s/**/*dbs*.yaml
+Ingress/ingress_production.yaml
+Ingress/ingress_pre-release.yaml
+*.key
+private.key

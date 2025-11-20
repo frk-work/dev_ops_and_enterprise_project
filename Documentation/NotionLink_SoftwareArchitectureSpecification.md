@@ -1,0 +1,1 @@
+Link documento Software Architecture Specification: https://www.notion.so/Software-Architecture-Specification-2aec01bfb720807ab67ac971efcca282?source=copy_link

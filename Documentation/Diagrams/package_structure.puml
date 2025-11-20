@@ -1,0 +1,113 @@
+@startuml
+skinparam packageStyle rect
+package "Progetto" {
+  package "OrchestrationPipeline" {
+  }
+  package "Ingress" {
+  }
+  package "Backend" {
+    package "Assignments" {
+      package "tests" {
+      }
+      package "k8s" {
+        package "production" {
+        }
+        package "staging" {
+        }
+      }
+      package "handlers" {
+      }
+    }
+    package "Auth" {
+      package "tests" {
+      }
+      package "k8s" {
+        package "production" {
+        }
+        package "staging" {
+        }
+      }
+      package "handlers" {
+      }
+    }
+    package "Reviews" {
+      package "tests" {
+      }
+      package "k8s" {
+        package "production" {
+        }
+        package "staging" {
+        }
+      }
+      package "handlers" {
+      }
+    }
+    package "Submissions" {
+      package "tests" {
+      }
+      package "k8s" {
+        package "production" {
+        }
+        package "staging" {
+        }
+      }
+      package "handlers" {
+      }
+    }
+  }
+  package "Tests" {
+    package "integration_tests" {
+      package "k8s" {
+        package "staging" {
+        }
+      }
+    }
+    package "performance_test" {
+      package "k8s" {
+        package "production" {
+        }
+      }
+    }
+  }
+  package "Frontend" {
+    package "etc" {
+      package "nginx" {
+      }
+    }
+    package "src" {
+      package "services" {
+      }
+      package "views" {
+        package "student" {
+        }
+        package "teacher" {
+        }
+      }
+      package "store" {
+      }
+      package "assets" {
+      }
+      package "router" {
+      }
+      package "components" {
+        package "auth" {
+        }
+        package "assignment" {
+        }
+        package "common" {
+        }
+        package "submission" {
+        }
+      }
+    }
+    package "k8s" {
+      package "production" {
+      }
+      package "staging" {
+      }
+    }
+    package "public" {
+    }
+  }
+}
+@enduml
